@@ -8,7 +8,6 @@ const image_files = [
     "pp3.jpg"
 ];
 
-//const pathForSounds = "./assets/snd/";
 const pathForGIF = "./assets/img/gif/"
 const GIF_files = [
     "foxy.gif"
@@ -38,8 +37,13 @@ function change_image_rand(images=[...image_files]) {
 };
 
 function click_random_jumpscare() {
-    if (Math.floor(Math.random()* Math.floor(100*(25/count) )) == 1) {
-        jumpscare.open()
+    if (count > 0) {
+        if (Math.floor(Math.random()* Math.floor(100*(25/count) )) == 0) {
+            jumpscare.open()
+            count = -250
+        }
+    } else {
+        count += 5
     }
 }
 

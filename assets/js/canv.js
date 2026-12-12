@@ -60,7 +60,7 @@ class GifPopup {
         this.animator.animateInCanvas(this.canvas);
         
         this.endCheck = setInterval(() => {
-            if (this.animator._frameIndex === this.animator._frames.length - 1) {
+            if (this.animator._frameIndex === this.animator._frames.length) {
                 clearInterval(this.endCheck);
                 this.sound_end()
                 this.close();
