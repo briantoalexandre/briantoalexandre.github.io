@@ -40,32 +40,35 @@ class GifPopup {
     load() {
         this.loading = true;
         
-            gifler(this.gif).get(anim => {
-                this.animator = anim;
-
-                this.canvas.width = anim.width;
-                this.canvas.height = anim.height;
-
-                this.loading = false;
-                this.play();
-            });
+        gifler(this.gif).get(anim => {
+            this.animator = anim;
+            this.loading = false;
+            this.play();
+        });
         
     }
-
+    
     play() {
         if (!this.animator || this.isPlaying) return;
-        
+
         this.isPlaying = true;
         this.sound_start()
         this.animator.animateInCanvas(this.canvas);
+        let check = 0
         
         this.endCheck = setInterval(() => {
-            if (this.animator._frameIndex === this.animator._frames.length) {
+            if (this.animator._frameIndex === this.animator._frames.length - 1 && check === 0) {
+                check +=1
+            }
+            if (check == 2){
+                check = 0
                 clearInterval(this.endCheck);
                 this.sound_end()
                 this.close();
             }
-        }, 20);
+            if (check == 1){ check++}
+        
+        }, 40);
     }
 
     pause() {
