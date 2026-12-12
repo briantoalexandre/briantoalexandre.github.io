@@ -1,13 +1,32 @@
 const image = document.getElementById("pp_img");
-const pathI = "./assets/img/profile/";
+let count = 0;
+
+const pathForImages = "./assets/img/profile/";
 const image_files = [
     "pp.jpg",
     "pp2.jpg",
     "pp3.jpg"
 ];
+
+//const pathForSounds = "./assets/snd/";
+const pathForGIF = "./assets/img/gif/"
+const GIF_files = [
+    "foxy.gif"
+]
+
+
+const pathForSounds = "./assets/snd/";
+const sound_files = [
+    "foxy.mp3"
+];
+
+jumpscare_sound = pathForSounds+sound_files[0];
+const gif = pathForGIF+GIF_files[0];
+const jumpscare = new GifPopup(gif, jumpscare_sound);
+
 function change_image_rand(images=[...image_files]) {
     const choice = images[Math.floor(Math.random() * images.length)]
-    const image_path = pathI+choice;
+    const image_path = pathForImages+choice;
     const cond = image.src.endsWith(image_path.slice(1));
     if (cond) {
         const images_less = [...images].filter(item => item !== choice)
@@ -18,8 +37,16 @@ function change_image_rand(images=[...image_files]) {
     }
 };
 
+function click_random_jumpscare() {
+    if (Math.floor(Math.random()* Math.floor(100*(25/count) )) == 1) {
+        jumpscare.open()
+    }
+}
+
 image.addEventListener("click", () => {
+    count++;
     change_image_rand();
+    click_random_jumpscare()
 });
 
 change_image_rand()
