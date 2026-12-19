@@ -40,7 +40,7 @@ function change_image_rand(images=[...image_files]) {
 
 function click_random_jumpscare() {
     if (count > 0) {
-        if (Math.floor(Math.random()* Math.floor(100*(25/count) )) == 0) {
+        if (Math.floor(Math.random()* Math.floor(100000*(25/count) )) == 0) {
             if (!once) {
                     jumpscare.open();
                     once = true;
